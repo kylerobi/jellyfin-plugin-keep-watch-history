@@ -15,7 +15,11 @@ Jellyfin 12 or newer. Titles need a TMDb or IMDb id (movies), or a series id plu
 
 ## Install
 
-1. Dashboard → Plugins → Repositories: add `https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-keep-watch-history/main/manifest.json`
+The plugin is in beta for now, so it's only in the KyleRobi Beta repository.
+
+1. In Jellyfin, open **Dashboard → Plugins → Repositories** and add:
+   - Name: `KyleRobi Beta`
+   - URL: `https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-repo/main/manifest-beta.json`
 2. Install **Keep Watch History** from the catalog and restart Jellyfin.
 
 There is nothing to set up. It works for files replaced after the plugin was installed.
