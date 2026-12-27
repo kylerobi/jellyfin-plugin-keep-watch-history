@@ -9,16 +9,38 @@ When a file is replaced under a new name, for example by Radarr or Sonarr with a
 
 Jellyfin 12 already carries over most watch history by itself. The plugin covers the cases it misses, such as when the old and new files are both in the folder during a scan, or when the new file is identified later.
 
+## Screenshots
+
+![The Keep Watch History settings page](docs/screenshots/settings.png)
+
 ## Requirements
 
-Jellyfin 12 or newer. Titles need a TMDb or IMDb id (movies), or a series id plus season and episode numbers (episodes), which Jellyfin normally finds by itself.
+- Jellyfin 12 or newer.
+- Titles need a TMDb or IMDb id (movies), or a series id plus season and episode numbers (episodes), which Jellyfin normally finds by itself.
+- No other plugins are needed.
 
 ## Install
 
-1. Dashboard → Plugins → Repositories: add `https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-keep-watch-history/main/manifest.json`
-2. Install **Keep Watch History** from the catalog and restart Jellyfin.
+1. In Jellyfin, open **Dashboard → Plugins → Repositories** and add:
+   - Name: `KyleRobi`
+   - URL: `https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-repo/main/manifest.json`
+2. Open the plugin **Catalog**, install **Keep Watch History** and restart Jellyfin.
 
-There is nothing to set up. It works for files replaced after the plugin was installed.
+There is nothing to set up. It works for files replaced after the plugin was installed. Test builds of later versions appear in the `KyleRobi Beta` repository (same address, with `manifest-beta.json` at the end).
+
+## Works with
+
+- **Radarr and Sonarr:** the plugin does not talk to them. It only reacts to Jellyfin removing one item and adding another, so any tool that replaces files (Radarr and Sonarr upgrades, manual swaps) is covered.
+- **Optional plugins:** none. It does not depend on other plugins and does not touch their settings.
+
+Tested on Jellyfin 12.4 in Docker with two users: the old and new file swapped in one scan, a gap between scans, both files present for one scan, ids found only on a later scan, same file name, two swaps in a row, and an episode. It has also been used on a real server for a movie replaced with a different quality. It has not been tested with Plex-style sync tools or on Jellyfin 10.x (not supported).
+
+## Security and privacy
+
+- The plugin has no web address of its own, makes no network requests and sends nothing anywhere.
+- It changes watch data (played, play count, resume position, favourite, rating) and the date added on library items, for every user. Turn off "Keep watch history" or "Keep date added" on the settings page if you don't want that.
+- It remembers items that were removed for the number of days you set, in `removed.json` in the plugin's data folder. The file holds Jellyfin item ids, provider ids and dates, not file paths, names or user names.
+- Only administrators can open the settings page.
 
 ## Settings
 
