@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Keep Watch History</title>
+</head>
+<body>
+<div id="KeepWatchHistoryPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox">
+    <div data-role="content">
+        <div class="content-primary">
+            <form class="kwh-form">
+                <h2 class="sectionTitle">Keep Watch History</h2>
+                <p>When a movie or episode file is replaced under a new name, the new one takes over from the old one automatically.</p>
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label class="emby-checkbox-label"><input type="checkbox" is="emby-checkbox" class="kwh-history"><span>Keep watch history</span></label>
+                    <div class="fieldDescription checkboxFieldDescription">For every user. If there are several records, the most-watched one is kept.</div>
+                </div>
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label class="emby-checkbox-label"><input type="checkbox" is="emby-checkbox" class="kwh-date"><span>Keep date added</span></label>
+                    <div class="fieldDescription checkboxFieldDescription">Replaced files don't show up as recently added again.</div>
+                </div>
+                <div class="inputContainer">
+                    <input type="number" is="emby-input" class="kwh-days" label="Days to wait for a replacement" min="1" max="365" required>
+                    <div class="fieldDescription">A file that comes back within this many days counts as a replacement.</div>
+                </div>
+                <button is="emby-button" type="submit" class="raised button-submit block"><span>Save</span></button>
+            </form>
+        </div>
+    </div>
+    <script type="text/javascript">
+        (function () {
+            var id = 'c94bb6fa-b7c6-4334-a75d-cf0234deffa7', page = document.querySelector('#KeepWatchHistoryPage');
+            var q = function (c) { return page.querySelector(c); };
+            page.addEventListener('pageshow', function () {
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(id).then(function (c) {
+                    q('.kwh-history').checked = c.KeepHistory;
+                    q('.kwh-date').checked = c.KeepDateAdded;
+                    q('.kwh-days').value = c.Days;
+                    Dashboard.hideLoadingMsg();
+                });
+            });
+            q('.kwh-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(id).then(function (c) {
+                    c.KeepHistory = q('.kwh-history').checked;
+                    c.KeepDateAdded = q('.kwh-date').checked;
+                    c.Days = parseInt(q('.kwh-days').value, 10) || 30;
+                    return ApiClient.updatePluginConfiguration(id, c);
+                }).then(Dashboard.processPluginConfigurationUpdateResult);
+            });
+        })();
+    </script>
+</div>
+</body>
+</html>

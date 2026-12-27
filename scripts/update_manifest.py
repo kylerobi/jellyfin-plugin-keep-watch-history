@@ -2,8 +2,8 @@
 """Add (or replace) one version entry in the Jellyfin plugin repository manifest.
 
 Used by the release workflow:
-  update_manifest.py manifest.json --version 1.0.1.0 --zip custom-menu-links_1.0.1.0.zip \
-      --url https://github.com/OWNER/REPO/releases/download/v1.0.1/custom-menu-links_1.0.1.0.zip \
+  update_manifest.py manifest.json --version 1.0.1.0 --zip keep-watch-history_1.0.1.0.zip \
+      --url https://github.com/OWNER/REPO/releases/download/v1.0.1/keep-watch-history_1.0.1.0.zip \
       --target-abi 12.0.0.0 --changelog "- Fixes ..."
 """
 import argparse
@@ -12,7 +12,7 @@ import hashlib
 import json
 import re
 
-GUID = "54c0f82b-0b23-424e-9a7f-c8430682c172"
+GUID = "c94bb6fa-b7c6-4334-a75d-cf0234deffa7"
 
 
 def main() -> None:
