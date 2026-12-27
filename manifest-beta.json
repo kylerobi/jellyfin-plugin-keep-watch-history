@@ -1,0 +1,20 @@
+[
+  {
+    "guid": "c94bb6fa-b7c6-4334-a75d-cf0234deffa7",
+    "name": "Keep Watch History",
+    "description": "When a movie or episode file is replaced under a new name, Jellyfin sees a new item. This plugin gives the new item the old one's watch history for every user (the most-watched record wins) and its original date added, so replaced files don't come back as unwatched or as recently added.",
+    "overview": "Keeps watch history and date added when files are replaced.",
+    "owner": "kylerobi",
+    "category": "General",
+    "versions": [
+      {
+        "version": "0.1.0.103",
+        "changelog": "- First test version. Replaced movies and episodes keep every user's watch history (the most-watched record wins) and their original date added.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/kylerobi/jellyfin-plugin-keep-watch-history/releases/download/beta-0.1.0.103/keep-watch-history_0.1.0.103.zip",
+        "checksum": "07296f27a0275ca0a3f3f6d0c74fdc3e",
+        "timestamp": "2026-12-24T07:04:20Z"
+      }
+    ]
+  }
+]
