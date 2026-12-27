@@ -6,6 +6,15 @@
     "overview": "Keeps watch history and date added when files are replaced.",
     "owner": "kylerobi",
     "category": "General",
-    "versions": []
+    "versions": [
+      {
+        "version": "1.0.0.0",
+        "changelog": "First release. When a movie or episode file is replaced, for example by Radarr or Sonarr, the new item keeps the watch history of every user and the original date added, so replaced files stay out of Recently Added.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/kylerobi/jellyfin-plugin-keep-watch-history/releases/download/v1.0.0/keep-watch-history_1.0.0.0.zip",
+        "checksum": "7cc5256fca5f84f9f793a61127842e83",
+        "timestamp": "2026-12-27T00:25:45Z"
+      }
+    ]
   }
 ]
