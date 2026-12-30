@@ -28,6 +28,8 @@ Jellyfin 12 already carries over most watch history by itself. The plugin covers
 
 There is nothing to set up. It works for files replaced after the plugin was installed. Test builds of later versions appear in the `KyleRobi Beta` repository (same address, with `manifest-beta.json` at the end).
 
+**Tabs and Menus:** Keep Watch History is meant to run together with [Tabs and Menus](https://github.com/kylerobi/jellyfin-plugin-tabs-and-menus). If that plugin is missing, the settings page offers to install it; if you still have Custom Tabs, it offers to replace it and keeps your tabs and settings. Keep Watch History works without it too.
+
 ## Works with
 
 - **Radarr and Sonarr:** the plugin does not talk to them. It only reacts to Jellyfin removing one item and adding another, so any tool that replaces files (Radarr and Sonarr upgrades, manual swaps) is covered.
