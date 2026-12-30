@@ -8,6 +8,14 @@
     "category": "General",
     "versions": [
       {
+        "version": "1.0.1.0",
+        "changelog": "The settings page offers to install the Tabs and Menus plugin when it is missing, or to replace Custom Tabs with it and keep your tabs and settings. This plugin works without it too.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/kylerobi/jellyfin-plugin-keep-watch-history/releases/download/v1.0.1/keep-watch-history_1.0.1.0.zip",
+        "checksum": "46ca96fd0d81fdca31838545fc53c9c6",
+        "timestamp": "2026-12-30T07:14:23Z"
+      },
+      {
         "version": "1.0.0.0",
         "changelog": "First release. When a movie or episode file is replaced, for example by Radarr or Sonarr, the new item keeps the watch history of every user and the original date added, so replaced files stay out of Recently Added.",
         "targetAbi": "12.0.0.0",
